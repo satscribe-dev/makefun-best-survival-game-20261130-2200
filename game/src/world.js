@@ -190,13 +190,13 @@ function doAttack(state, input, dt) {
   const isBow = tool === 'bow';
   // A bow shot spends one arrow: refuse the shot (and the cooldown) when
   // the quiver is empty instead of firing a free projectile.
-  if (isBow && !hasItem(state, 'arrow', 1)) { addMessage(state, 'No arrows — craft some at the workbench'); return; }
+  if (isBow && !hasItem(state, 'arrows', 1)) { addMessage(state, 'No arrows — craft some at the workbench'); return; }
   p.attackCd = 0.45;
   const range = (tool && TOOLS[tool] && TOOLS[tool].reach) || 62;
   const aimX = input.mouseWorldX ?? p.x + p.facing * 40;
   const aimY = input.mouseWorldY ?? p.y;
   if (isBow) {
-    removeItem(state, 'arrow', 1);
+    removeItem(state, 'arrows', 1);
     const ang = Math.atan2(aimY - p.y, aimX - p.x);
     state.projectiles.push({ x: p.x, y: p.y, vx: Math.cos(ang) * 420, vy: Math.sin(ang) * 420, life: 1.2, dmg: TOOLS.bow.damage });
     return;
