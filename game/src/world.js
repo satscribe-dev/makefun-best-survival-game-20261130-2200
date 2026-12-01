@@ -10,7 +10,7 @@ import {
 import { createRandom, hashTile, pickWeighted } from './random.js';
 import { addFloat, addMessage } from './fx.js';
 import { stepThreats, spawnThreat } from './threats.js';
-import { addItem, equippedTool, removeItem } from './player.js';
+import { addItem, equippedTool, hasItem, removeItem } from './player.js';
 
 let nodeId = 0;
 
@@ -188,6 +188,8 @@ function doAttack(state, input, dt) {
   if (!input.mouseDown || p.attackCd > 0) return;
   const tool = equippedTool(state.player);
   const isBow = tool === 'bow';
+  // A bow shot spends one arrow: refuse the shot (and the cooldown) when
+  // the quiver is empty instead of firing a free projectile.
   if (isBow && !hasItem(state, 'arrow', 1)) { addMessage(state, 'No arrows — craft some at the workbench'); return; }
   p.attackCd = 0.45;
   const range = (tool && TOOLS[tool] && TOOLS[tool].reach) || 62;

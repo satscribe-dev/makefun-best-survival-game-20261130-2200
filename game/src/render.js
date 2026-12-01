@@ -207,11 +207,21 @@ export function createRenderer(canvas) {
       ctx.beginPath(); ctx.moveTo(px - 12, py + 6); ctx.quadraticCurveTo(px, py - 8, px + 12, py + 2); ctx.stroke();
       ctx.fillStyle = '#e85a5a'; ctx.beginPath(); ctx.arc(px + 13, py + 1, 4, 0, Math.PI * 2); ctx.fill();
     } else if (t.kind === 'wraith') {
-      ctx.globalAlpha = 0.85;
-      ctx.fillStyle = def.color;
+      // Night-wraith glow: the lighting pass darkens the whole frame, so the
+      // wraith carries its own halo and a pale body, or it vanishes in the dark.
+      const halo = ctx.createRadialGradient(px, py, 4, px, py, 42);
+      halo.addColorStop(0, 'rgba(178,164,255,0.5)');
+      halo.addColorStop(1, 'rgba(178,164,255,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(px, py, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = '#c3b8ff';
       ctx.beginPath(); ctx.moveTo(px, py - 18); ctx.quadraticCurveTo(px + 14, py, px + 8, py + 14); ctx.lineTo(px - 8, py + 14); ctx.quadraticCurveTo(px - 14, py, px, py - 18); ctx.fill();
+      ctx.strokeStyle = '#efeaff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
       ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(px - 4, py - 6, 2.5, 0, Math.PI * 2); ctx.arc(px + 4, py - 6, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px - 4, py - 6, 3.5, 0, Math.PI * 2); ctx.arc(px + 4, py - 6, 3.5, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     }
     if (t.hp < t.maxHp) {

@@ -1,5 +1,5 @@
-// HEARTHWOOD — shots: the four screenshot scenes behind ?shot=cover|night|
-// craft|gather. Each scene plays the real rules forward from a fresh world
+// HEARTHWOOD — shots: the five screenshot scenes behind ?shot=cover|night|
+// craft|gather|inventory. Each scene plays the real rules forward from a fresh
 // with a scripted autopilot — move, gather, craft, build — so the frame is
 // what a short game really looks like, and the same seed always gives the
 // same frame. The clock jump in the night scene is staging only: the frame
@@ -107,6 +107,40 @@ export function stageShot(name, world) {
     addItem(world, 'torch', 1);
     settle(world);
     return { screen: SCREEN_PLAY, best: 0, craftSel: 8, showInventory: false, zoom: 1.5 };
+  }
+  if (name === 'inventory') {
+    // A full pack at mid-morning: gather the whole spread for real, craft a
+    // few tools, then open the inventory panel over the live world.
+    gatherKind(world, ['tree', 'pine'], 'wood', 12);
+    gatherKind(world, ['rock'], 'stone', 8);
+    gatherKind(world, ['berrybush'], 'berry', 6);
+    gatherKind(world, ['fibergrass'], 'fiber', 8);
+    // The rarer finds are staged like the cover scene stages its extras:
+    // eleven real gathers would walk the player through a whole day of
+    // threat spawns before the frame is even taken.
+    addItem(world, 'mushroom', 2);
+    addItem(world, 'herb', 2);
+    addItem(world, 'flint', 2);
+    addItem(world, 'clay', 2);
+    addItem(world, 'iron', 2);
+    addItem(world, 'honey', 2);
+    addItem(world, 'bone', 2);
+    craft(world, 'stone_axe');
+    craft(world, 'torch');
+    craft(world, 'bandage');
+    craft(world, 'rope');
+    addItem(world, 'hide', 3);
+    world.player.hotbar[0] = 'stone_axe';
+    world.player.hotbar[1] = 'torch';
+    world.player.hotbar[2] = 'berry';
+    settle(world);
+    // Staging only, like the night scene's clock jump: the frame showcases
+    // the inventory, so the player is patched up instead of photographed
+    // mid-mauling by whatever spawned during the gather walk.
+    world.player.hp = world.player.maxHp;
+    world.over = false;
+    world.overReason = '';
+    return { screen: SCREEN_PLAY, best: 0, craftSel: -1, showInventory: true, zoom: 1.5 };
   }
   if (name === 'night') {
     gatherKind(world, ['tree', 'pine'], 'wood', 20);
